@@ -52,9 +52,17 @@ All cognitive tasks were controlled by a Dell Alienware laptop running MATLAB R2
 
 For each task, physical effort was manipulated on a trial-by-trial basis by cueing participants to exert Low (5% of their Session 1 MVC) or High (40% of their Session 1 MVC) force on the dynamometer and maintain that grip force until the response screen (~5.25 s). Task difficulty was also manipulated on a trial-by-trial basis by systematically varying probe/target stimulus similarity relative to the studied/standard stimulus, with four levels of similarity that were averaged into Easy and Hard task difficulty conditions, as detailed next. Additional task details are described next, and trial schematics are provided in @fig-task-schematics.
 
-Accuracy and reaction time were recorded on each trial. Reaction time was measured from the onset of the response window for all tasks (blue box in @fig-task-schematics). For Change Detection Task (CDT), the arrow appeared at response window onset, whereas for Auditory Discrimination Task (ADT) and Visual Discrimination Task (VDT), the target stimulus was presented prior to the response window onset. Confidence ratings were also collected and are reported in @sec-appA-confidence. 
+Accuracy and reaction time were recorded on each trial. Reaction time was measured from the onset of the response window for all tasks (blue box in @fig-task-schematics). For Change Detection Task (CDT), the arrow appeared at response window onset, whereas for Auditory Discrimination Task (ADT) and Visual Discrimination Task (VDT), the target stimulus was presented prior to the response window onset. Confidence ratings were also collected and are reported in @sec-appA-confidence.
+
+```{=latex}
+\clearpage
+```
 
 ![Overall schematics are provided for the Change Detection Task (CDT), Auditory Discrimination Task (ADT), and Visual Discrimination Task (VDT). Pink boxes show the duration that hand grip was maintained at either 5% or 40% of their MVC.](chapter2/figures/figure1_task_schematics.png){#fig-task-schematics fig-scap="Trial schematics for the CDT, ADT, and VDT"}
+
+```{=latex}
+\clearpage
+```
 
 A Change Detection Task [CDT, @Cappiello2018-wv] was used to assess visual working memory. On each of 180 trials, participants studied an array of three arrows surrounding a fixation. After a brief delay, a single probe arrow appeared in one of the three locations in the same orientation as the studied arrow (20% of trial) or in one of four different orientations (20% of trials for each orientation). Participants indicated whether the probe arrow orientation was the same or different to the studied arrow in the same location. Task difficulty was manipulated by varying the magnitude of the orientation difference between the studied and probe arrows on "different" trials, binarized into Easy (large 45° or 90° rotations) and Hard (small 5° or 20° rotations) conditions.
 

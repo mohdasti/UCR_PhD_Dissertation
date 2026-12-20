@@ -384,6 +384,120 @@ def _fit_part(text, sep_pt):
     return "\n".join(lines)
 
 
+# GAA: these Appendix B longtables are larger than half a page (B.4 spans
+# several pages). Each must start on a fresh page and end before any
+# following table or body text. Applied here so a re-sync keeps the placement.
+DEDICATED_TABLES = ("tbl-ch3-reduction", "tbl-ch3-fixed-effects-diss")
+CLEAR_BLOCK = "```{=latex}\n\\clearpage\n```\n\n"
+
+
+def _clearpage_before_chunk(text, label):
+    chunk = re.search(
+        r"^```\{r\}\n#\| label: " + re.escape(label) + r"\s*$",
+        text,
+        re.M,
+    )
+    need(chunk is not None, f"dedicated table chunk not found: {label}")
+    before = text[:chunk.start()]
+    prior = re.search(
+        r"```\{=latex\}\n(?:\\FloatBarrier\n|\\clearpage\n|\\Needspace\{[^}]+\}\n)+```\n+\s*$",
+        before,
+    )
+    if prior:
+        before = before[:prior.start()] + CLEAR_BLOCK
+    elif not before.rstrip().endswith("\\clearpage"):
+        before = before.rstrip() + "\n\n" + CLEAR_BLOCK
+    return before + text[chunk.start():]
+
+
+# Figure 3.4 (image plus a long caption) is larger than half a page and was
+# embedded in the results text. Table B.1 is smaller than half a page but was
+# split across a page of body text; keep it together when half a page remains.
+OWN_PAGE_CH3 = ("fig-ch3-effort-by-offset",)
+NEEDSPACE_CH3 = ("tbl-ch3-pupil-flow",)
+NEED_BLOCK = "```{=latex}\n\\Needspace{0.5\\textheight}\n```\n\n"
+
+
+def _span_for_label(text, label):
+    div = re.search(
+        r"^::: \{#" + re.escape(label) + r"(?:\s[^}]*)?\}\n.*?^:::\n",
+        text,
+        re.S | re.M,
+    )
+    if div:
+        return div.start(), div.end()
+    lab = re.search(r"^#\| label: " + re.escape(label) + r"\s*$", text, re.M)
+    if lab is None:
+        raise RuntimeError(f"placement target not found: {label}")
+    start = text.rfind("```{", 0, lab.start())
+    if start < 0:
+        raise RuntimeError(f"could not find the opening fence for {label}")
+    close = text.find("\n```", lab.end())
+    if close < 0:
+        raise RuntimeError(f"could not find the closing fence for {label}")
+    end = close + 4
+    if text[end:end + 1] == "\n":
+        end += 1
+    return start, end
+
+
+def _insert_block_before(text, start, end, block):
+    pre = text[:start]
+    if block.strip() in pre[-len(block) - 80:]:
+        return text, end
+    added = ("" if pre.endswith("\n\n") or pre == "" else "\n") + block
+    if not pre.endswith("\n"):
+        added = "\n" + added
+    return pre + added + text[start:], end + len(added)
+
+
+def _insert_clearpage_after(text, end):
+    post = text[end:]
+    if re.match(r"\s*```\{=latex\}\n\\clearpage\n```", post):
+        return text
+    return text[:end].rstrip() + "\n\n" + CLEAR_BLOCK + post.lstrip("\n")
+
+
+def place_gaa_floats(text, own_page, needspace):
+    """PDF page breaks for floats that violate the UCR half-page / no-split rule."""
+    spans = []
+    for label in own_page:
+        start, end = _span_for_label(text, label)
+        spans.append((start, end, "own"))
+    for label in needspace:
+        start, end = _span_for_label(text, label)
+        spans.append((start, end, "need"))
+    for start, end, kind in sorted(spans, key=lambda s: s[0], reverse=True):
+        if kind == "own":
+            text, end = _insert_block_before(text, start, end, CLEAR_BLOCK)
+            text = _insert_clearpage_after(text, end)
+        else:
+            text, end = _insert_block_before(text, start, end, NEED_BLOCK)
+    return text
+
+
+def dedicate_ch3_tables(text):
+    """Give Table B.3 and Table B.4 their own pages (UCR GAA placement)."""
+    for label in DEDICATED_TABLES:
+        text = _clearpage_before_chunk(text, label)
+    close = re.search(
+        r"^```\{r\}\n#\| label: tbl-ch3-fixed-effects-diss\n.*?^```\n",
+        text,
+        re.S | re.M,
+    )
+    need(close is not None, "could not find the end of tbl-ch3-fixed-effects-diss")
+    rest = text[close.end():]
+    rest, n = re.subn(
+        r"^\n*```\{=latex\}\n(?:\\FloatBarrier\n|\\clearpage\n|\\Needspace\{[^}]+\}\n)+```\n+",
+        lambda _m: "\n" + CLEAR_BLOCK,
+        rest,
+        count=1,
+    )
+    if n != 1 and not rest.lstrip().startswith("```{=latex}\n\\clearpage"):
+        rest = "\n" + CLEAR_BLOCK + rest.lstrip("\n")
+    return text[:close.end()] + rest
+
+
 def fit_tall_figures(text):
     """A full-width figure taller than it is wide does not fit on a UCR page
     with its caption; draw such figures at 85% width."""
@@ -538,6 +652,9 @@ def build(src):
         need("ch2maintable" not in t, f"{name} still uses the Table S counter")
     for lbl in labels:  # no un-prefixed reference may remain
         need(not re.search(r"@" + re.escape(lbl) + r"(?![A-Za-z0-9_-])", main + supp), f"unprefixed reference left: @{lbl}")
+    main = place_gaa_floats(main, OWN_PAGE_CH3, ())
+    supp = dedicate_ch3_tables(supp)
+    supp = place_gaa_floats(supp, (), NEEDSPACE_CH3)
 
     chapter = FRONT + (
         "<!-- GENERATED by tools/sync_ch3.py from the Psychometrics_Pupillometry repo.\n"

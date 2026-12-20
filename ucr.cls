@@ -122,8 +122,11 @@
   \@tempcnta=0\relax
   \loop
     \ifnum\@tempcnta<\ucr@siglines
-      \noindent\rule{3in}{0.4pt}\par\vspace{0.6in}
+      \noindent\rule{3in}{0.4pt}\par
       \advance\@tempcnta by 1\relax
+      \ifnum\@tempcnta<\ucr@siglines
+        \vspace{0.6in}%
+      \fi
   \repeat
   \endgroup
 }
@@ -143,18 +146,22 @@
         A \@doctype\ submitted in partial satisfaction\\
         of the requirements for the degree of\\[0.2in]
 
-        \@degree\\
-        in\\
-        \@program\\
-        by\\
+        \@degree\\[\baselineskip]
+        in\\[\baselineskip]
+        \@program\\[\baselineskip]
+        by\\[\baselineskip]
         \@author\\[0.5in]
 
-        \@degreemonth\ \@degreeyear\\[0.5in]
-
+        \@degreemonth\ \@degreeyear
+      \end{singlespace}
+    \end{center}
+    \vfill
+    \noindent\begin{minipage}{\textwidth}
+      \begin{singlespace}
         \@doctype\ Committee:\\
         \@committee
       \end{singlespace}
-    \end{center}
+    \end{minipage}\par
   \end{titlepage}
 }
 
@@ -170,7 +177,6 @@
       \@degreeyear
     \end{singlespace}
   \end{center}
-  \vfill\null
   \clearpage
 }
 
@@ -186,11 +192,12 @@
 
   \vspace{0.8in}
   \ucr@printsignaturelines
+  \par\vspace{0.15in}
+  \noindent Committee Chairperson\par
 
   \vfill
   \begin{center}
     \begin{singlespace}
-      Committee Chairperson\\[0.8in]
       University of California, Riverside
     \end{singlespace}
   \end{center}

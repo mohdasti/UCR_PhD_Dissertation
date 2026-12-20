@@ -23,6 +23,10 @@ To examine whether subjective confidence was affected by concurrent demands or t
 
 *Note.* The observed null effects likely reflect a significant ceiling effect in the rating distribution, as over 90% of responses were in the top two categories (3 or 4). This ceiling effect suggests that while objective performance was modulated by task difficulty, participants’ subjective sense of confidence remained uniformly high.
 
+```{=latex}
+\Needspace{8\baselineskip}
+```
+
 ## Random-Effects Structure {#sec-appA-random-effects}
 
 : Final Random-Effects Structure per Model {#tbl-s2}
@@ -88,6 +92,10 @@ When the LMMs for Total AUC were repeated using actual measured grip force as a 
 Additional analyses examined whether the main effects of Physical Effort on Total AUC for all tasks could be due to an artifact of the motor movement itself. There is evidence that the motor act of squeezing dilates the pupil [@Beatty1982-wg], which may result in larger Total AUCs for any squeeze regardless of actual measured grip force (i.e., an “all-or-nothing” artifact). Other evidence suggests that pupil size scales proportionally with effort [@Algermissen2024-od; @Van_der_Wel2018-ko]. Therefore, we analyzed the relationship between actual measured grip force and pupil size within High physical effort trials (Low effort trials may be susceptible to floor effects). Results revealed that greater measured force was associated with smaller (not larger) Total AUC in the CDT and ADT (*p*s ≤ .030; see @tbl-s4 and @fig-s3), with a marginal trend in the same direction for the VDT (*p* = .053). This finding suggests that, to the extent that a motion artifact is captured by the pupil, it would attenuate our main effects of physical effort, rather than drive it.
 
 
+```{=latex}
+\Needspace{0.5\textheight}
+```
+
 : Measured Physical Effort Predicting Pupil Response within High-Effort Trials {#tbl-s4 tbl-colwidths="[8,38,10,10,24,10]"}
 
 | Task | Predictor | b | SE | 95% CI | p |
@@ -126,6 +134,10 @@ To examine whether individual variations in effort-related performance costs wer
 ## Additional Statistics for GLMM and LMM Effects {#sec-appA-fixed-effects}
 
 @tbl-s6 provides regression coefficients (*b*), standard errors (SE), and 95% Wald confidence intervals for all fixed-effect estimates across the primary behavioral and pupillary models, in response to Reviewer 1's request for complete reporting of effect sizes and variability for all terms.
+
+```{=latex}
+\clearpage
+```
 
 : Fixed-Effect Estimates for All Primary Models {#tbl-s6 tbl-colwidths="[7,16,20,10,9,28,10]"}
 

@@ -170,6 +170,10 @@ knitr::include_graphics(fig_p_diff)
 
 In the behavioral model (M1; `r v_int("m1_nobs")` trials, `r v_int("m1_n_participants")` participants), high physical effort lowered the probit of a "different" response at the average offset, *b* = `r v("m1_effort_c_est")`, SE = `r v("m1_effort_c_se")`, *z* = `r v("m1_effort_c_stat")`, 95% CI `r v("m1_effort_c_ci")`, *p* `r M1_effort$p_fmt`. The catch × physical effort interaction was not significant, *b* = `r v("m1_catch_effort_c_est")`, SE = `r v("m1_catch_effort_c_se")`, *z* = `r v("m1_catch_effort_c_stat")`, 95% CI `r v("m1_catch_effort_c_ci")`, *p* `r M1_catch$p_fmt`, so the reduction on catch trials did not differ reliably from the reduction at the average offset. The offset × physical effort interaction was positive, *b* = `r v("m1_x_c_effort_c_est")`, SE = `r v("m1_x_c_effort_c_se")`, *z* = `r v("m1_x_c_effort_c_stat")`, 95% CI `r v("m1_x_c_effort_c_ci")`, *p* `r M1_slope$p_fmt`: the reduction was larger at smaller offsets. On catch trials, the effect of high physical effort, the sum of the physical effort term and the catch × physical effort interaction, was *b* = `r fmt_est(catch_eff$estimate)`, SE = `r fmt_est(catch_eff$se)`, *z* = `r fmt_num(catch_z, 2)`, 95% CI `r fmt_ci(catch_eff$lo, catch_eff$hi)`, *p* `r fmt_p(catch_p)`. The offset × physical effort × task interaction was not significant, *b* = `r fmt_est(parse_est(three$Estimate))`, SE = `r fmt_est(parse_est(three$SE))`, *z* = `r three_z`, 95% CI `r three[["95% CI"]]`, *p* = `r three$p_tab`; estimated within each task, the offset × physical effort interaction was `r fmt_est(slope_adt)` in the auditory task and `r fmt_est(slope_vdt)` in the visual task. @fig-ch3-effort-by-offset (panel B) shows the estimated effect of high physical effort at each offset.
 
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: fig-ch3-effort-by-offset
 #| fig-pos: "H"
@@ -180,6 +184,10 @@ In the behavioral model (M1; `r v_int("m1_nobs")` trials, `r v_int("m1_n_partici
 
 stopifnot(file.exists(fig_effort))
 knitr::include_graphics(fig_effort)
+```
+
+```{=latex}
+\clearpage
 ```
 
 ```{=latex}

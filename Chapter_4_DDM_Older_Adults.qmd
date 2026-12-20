@@ -135,11 +135,19 @@ Observed accuracy was analyzed with a binomial generalized linear mixed model (s
 **Stimulus and task effects.** Because "different" was the upper boundary, positive drift favors "different" and negative drift favors "same." Observed accuracy was `r av("acc_ident")`% on Identical trials, `r av("acc_easy")`% on Easy trials and `r av("acc_hard")`% on Hard trials (@fig-ch4-accuracy). Drift was negative on Identical and Hard trials and positive on Easy trials (@fig-ch4-condition-params; @tbl-ch4-condition-cells), so that on Hard trials evidence on average favored "same" although the probe differed (low physical effort; ADT: `r cell_s("v_cell_ADT_Hard")`; VDT: `r cell_s("v_cell_VDT_Hard")`). In both tasks the starting point lay above 0.5, toward the "different" boundary (ADT: *z* = `r prob_s("z_ADT")`; VDT: *z* = `r prob_s("z_VDT")`). Differences between stimulus types and tasks in drift and boundary separation are given in @tbl-ch4-fixef-m4.
 
 
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: fig-ch4-condition-params
 #| fig-cap: !expr cap_fig_condition_params()
 #| out-width: "100%"
 suppressWarnings(knitr::include_graphics(normalizePath(file.path(params$figures_dir, "F2_condition_parameters.png"), mustWork = TRUE), error = FALSE))
+```
+
+```{=latex}
+\clearpage
 ```
 
 **Physical effort effects.** High physical effort shifted drift toward "same" on all trials (drift criterion: `r eff("crit")`; @fig-ch4-effort-forest; @tbl-ch4-effort-effects). The physical effort × stimulus term, which indexes evidence quality, was close to zero (`r eff("qual")`). Drift decreased on trials with a different probe (`r eff("drift_diff_trials")`); on Identical trials the change was smaller, and its interval included zero (`r eff("drift_same_trials")`). Allowing the physical effort effects on drift and boundary separation to vary with task difficulty did not improve prediction (`r elpd_s("delta_elpd_M2_vs_M1", "se_delta_elpd_M2_vs_M1")`; @tbl-ch4-model-comparison). In that model, the physical effort effect on drift was more negative on Hard than on Easy trials (Hard − Easy: `r eff("m2_v_hard_minus_easy_x_high")`), whereas the corresponding contrast on boundary separation included zero (`r eff("m2_bs_hard_minus_easy_x_high")`; @tbl-ch4-m2-interactions). Under high physical effort, boundary separation changed by `r pct_s("bs")`, with the whole posterior inside the ROPE (`r fmt_rope("bs")`), and the starting point did not change (`r eff("bias", rope = TRUE)`).
@@ -161,10 +169,18 @@ suppressWarnings(knitr::include_graphics(normalizePath(file.path(params$figures_
 suppressWarnings(knitr::include_graphics(normalizePath(file.path(params$figures_dir, "F3_effort_forest.png"), mustWork = TRUE), error = FALSE))
 ```
 
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: tbl-ch4-effort-effects
 #| tbl-cap: "Effects of high versus low physical effort on decision parameters in the primary model (M4)"
 ch3_tbl_effort_effects(tbl$T2_effort_effects_M4, footnote = note_tbl_effort_effects())
+```
+
+```{=latex}
+\clearpage
 ```
 
 ### Robustness of the physical effort effects {#sec-ch4-3-2}
@@ -193,10 +209,18 @@ suppressWarnings(knitr::include_graphics(normalizePath(file.path(params$figures_
 suppressWarnings(knitr::include_graphics(normalizePath(file.path(params$figures_dir, "F5_pupil_boundary.png"), mustWork = TRUE), error = FALSE))
 ```
 
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: tbl-ch4-pupil-ordering
 #| tbl-cap: "Pupil predictors of boundary separation"
 ch3_tbl_pupil_ordering(tbl$T8_pupil_ordering, footnote = note_tbl_pupil_ordering())
+```
+
+```{=latex}
+\clearpage
 ```
 
 ### Model adequacy {#sec-ch4-3-4}

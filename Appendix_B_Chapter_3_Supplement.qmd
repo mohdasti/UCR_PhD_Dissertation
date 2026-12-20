@@ -25,6 +25,10 @@ source(file.path("chapter3", "setup.R"), local = knitr::knit_global())
 
 Each trial was epoched from 3 s before squeeze onset at 250 Hz, so sample $k$ falls at $t_k = -3 + 0.004(k - 1)$ s. A trial was retained when it had 3,425 or 3,426 samples and its median time step was within $10^{-6}$ of 0.004 s.
 
+```{=latex}
+\Needspace{0.5\textheight}
+```
+
 ```{r}
 #| label: tbl-ch3-pupil-flow
 #| tbl-cap: "Participants and trials remaining at each step of the task-evoked pupil sample, by task. A window is valid when at least half of its samples are finite. The grip-period model applies its own window check and is not shown."
@@ -91,7 +95,7 @@ kable_page(
 All models used the bobyqa optimizer with a maximum of 200,000 function evaluations. A fit was accepted only when it was not singular and the optimizer returned no convergence message. If the maximal model failed that rule, the random-effects structure was reduced in fixed steps: correlated slopes, then uncorrelated slopes, then removal of the random slope with the smallest variance, then a random intercept only (@tbl-ch3-reduction).
 
 ```{=latex}
-\Needspace{12\baselineskip}
+\clearpage
 ```
 
 ```{r}
@@ -174,11 +178,8 @@ if (knitr::is_latex_output()) {
 ```
 
 ```{=latex}
-\FloatBarrier
-\Needspace{12\baselineskip}
+\clearpage
 ```
-
-
 
 ```{r}
 #| label: tbl-ch3-fixed-effects-diss
@@ -191,10 +192,8 @@ stopifnot(all(c("S1", "S2") %in% fixed$ID))
 kable_page(fixed_for_page(fixed), fixed_widths, block_rows = rle(fixed$ID)$lengths, tabcolsep = "1pt", size = "\\footnotesize")
 ```
 
-
 ```{=latex}
-\FloatBarrier
-\Needspace{12\baselineskip}
+\clearpage
 ```
 
 ## Robustness {#sec-ch3-supp-robust}

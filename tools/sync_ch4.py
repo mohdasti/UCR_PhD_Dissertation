@@ -552,6 +552,40 @@ def build(src):
     abstract, main, supp = (renumber_chapters(t) for t in (abstract, main, supp))
     abstract, main, supp = (fix_rhat(t) for t in (abstract, main, supp))
     supp = landscape_tables(supp, LANDSCAPE_TABLES)
+    # UCR GAA: large or multi-page floats on their own pages; smaller floats
+    # that were split across body text stay together when half a page remains.
+    # Labels are the prefixed dissertation labels. Re-sync keeps these breaks.
+    _tools = os.path.dirname(os.path.abspath(__file__))
+    if _tools not in sys.path:
+        sys.path.insert(0, _tools)
+    from sync_ch3 import place_gaa_floats
+    main = place_gaa_floats(
+        main,
+        ("fig-ch4-condition-params", "tbl-ch4-effort-effects", "tbl-ch4-pupil-ordering"),
+        (),
+    )
+    supp = place_gaa_floats(
+        supp,
+        (
+            "tbl-ch4-formulas",
+            "tbl-ch4-convergence",
+            "tbl-ch4-fixef-m4",
+            "tbl-ch4-condition-cells",
+            "tbl-ch4-reduction",
+            "tbl-ch4-acc-glmm",
+            "tbl-ch4-baseline",
+            "tbl-ch4-neuropsych",
+            "fig-ch4-ppc",
+            "fig-ch4-brinley",
+            "tbl-ch4-rt-lmm",
+        ),
+        (
+            "tbl-ch4-trial-counts",
+            "tbl-ch4-priors",
+            "tbl-ch4-m2-interactions",
+            "tbl-ch4-ppc-choice",
+        ),
+    )
 
     for name, t in (("main text", main), ("supplement", supp)):
         need("when-meta" not in t, f"{name} still has a when-meta div")

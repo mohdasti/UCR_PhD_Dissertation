@@ -39,6 +39,10 @@ Participant and trial flow. The left column shows the behavioral sample and the 
 
 :::
 
+```{=latex}
+\Needspace{0.5\textheight}
+```
+
 ::: {#tbl-ch4-trial-counts}
 
 ```{r}
@@ -66,6 +70,10 @@ For the full pupil sample, the comparison model was P0, the primary model fit to
 
 @tbl-ch4-priors lists the priors, @tbl-ch4-formulas the formula of every model and @tbl-ch4-convergence the convergence diagnostics.
 
+```{=latex}
+\Needspace{0.5\textheight}
+```
+
 ::: {#tbl-ch4-priors}
 
 ```{r}
@@ -76,6 +84,10 @@ ch3_tbl_priors()
 Prior distributions (link scale)
 
 :::
+
+```{=latex}
+\clearpage
+```
 
 ::: {#tbl-ch4-formulas}
 
@@ -88,6 +100,10 @@ brms formulas for each model
 
 :::
 
+```{=latex}
+\clearpage
+```
+
 ::: {#tbl-ch4-convergence}
 
 ```{r}
@@ -98,6 +114,10 @@ ch3_tbl_convergence(tbl$T10b_convergence_display)
 Convergence diagnostics for all reported models
 
 :::
+
+```{=latex}
+\clearpage
+```
 
 ```{=latex}
 \FloatBarrier
@@ -118,6 +138,10 @@ Model comparison (PSIS-LOO). ΔELPD is relative to the primary model (M4); negat
 
 :::
 
+```{=latex}
+\Needspace{0.5\textheight}
+```
+
 ::: {#tbl-ch4-m2-interactions}
 
 ```{r}
@@ -129,6 +153,10 @@ Task difficulty × physical effort terms in M2
 
 :::
 
+```{=latex}
+\clearpage
+```
+
 ::: {#tbl-ch4-fixef-m4}
 
 ```{r}
@@ -139,6 +167,10 @@ ch3_tbl_fixef(tbl$T4_fixef_M4)
 Population-level estimates of the primary model (M4)
 
 :::
+
+```{=latex}
+\clearpage
+```
 
 ::: {#tbl-ch4-condition-cells}
 
@@ -152,12 +184,20 @@ Posterior drift rate and boundary separation by task, stimulus type and physical
 :::
 
 ```{=latex}
+\clearpage
+```
+
+```{=latex}
 \FloatBarrier
 ```
 
 ## Model adequacy
 
 The primary model reproduced choice proportions closely (@tbl-ch4-ppc-choice; @fig-ch4-ppc, panel A). RT quantiles fit less well: observed RTs for minority responses were slower than predicted (@fig-ch4-ppc, panel B), the pattern expected when across-trial variability in drift is not modeled. The non-decision-time posterior lay well below its upper bound (@fig-ch4-ndt).
+
+```{=latex}
+\clearpage
+```
 
 ::: {#fig-ch4-ppc}
 
@@ -170,6 +210,14 @@ suppressWarnings(knitr::include_graphics(normalizePath(file.path(params$figures_
 Posterior predictive checks for M4. (A) Observed versus predicted proportion of "different" responses in each task × stimulus type × physical effort cell; the dashed line is identity. (B) Observed (solid) and predicted (dashed) RT quantiles by response, stimulus type, task and physical effort.
 
 :::
+
+```{=latex}
+\clearpage
+```
+
+```{=latex}
+\Needspace{0.5\textheight}
+```
 
 ::: {#tbl-ch4-ppc-choice}
 
@@ -354,6 +402,10 @@ These models analyze observed accuracy and median RT directly. The accuracy cont
 
 Random slopes for physical effort were singular on both the accuracy and the median-RT models, so each model uses a random intercept only, `r v("acc_model_re")`, following @Barr2013-maximal, @bates2015parsimonious, and @Brauer2018-lmm.
 
+```{=latex}
+\clearpage
+```
+
 ::: {#tbl-ch4-reduction}
 
 ```{r}
@@ -364,6 +416,10 @@ ch3_tbl_reduction(tbl$T13a_reduction_log)
 Random-effects reduction for the accuracy and RT models
 
 :::
+
+```{=latex}
+\clearpage
+```
 
 ::: {#tbl-ch4-acc-glmm}
 
@@ -376,6 +432,10 @@ Binomial mixed model of accuracy (logit scale)
 
 :::
 
+```{=latex}
+\clearpage
+```
+
 ::: {#tbl-ch4-rt-lmm}
 
 ```{r}
@@ -386,6 +446,10 @@ ch3_tbl_glmm(tbl$T13c_rt_lmm, "T13c")
 Linear mixed model of median RT (seconds)
 
 :::
+
+```{=latex}
+\clearpage
+```
 
 ::: {#tbl-ch4-rt-contrasts}
 
@@ -419,6 +483,10 @@ Observed accuracy by task, stimulus type and physical effort. Thin lines are ind
 
 @tbl-ch4-baseline describes the sample on the neuropsychological battery. @tbl-ch4-neuropsych reports exploratory correlations between these measures and task outcomes; none is interpreted.
 
+```{=latex}
+\clearpage
+```
+
 ::: {#tbl-ch4-baseline}
 
 ```{r}
@@ -429,6 +497,10 @@ ch3_tbl_baseline()
 Baseline characteristics of the sample
 
 :::
+
+```{=latex}
+\clearpage
+```
 
 ::: {#tbl-ch4-neuropsych}
 
@@ -442,6 +514,10 @@ Exploratory correlations between neuropsychological measures and behavioral and 
 :::
 
 ```{=latex}
+\clearpage
+```
+
+```{=latex}
 \FloatBarrier
 ```
 
@@ -449,6 +525,10 @@ Exploratory correlations between neuropsychological measures and behavioral and 
 ## Additional behavioral diagnostics
 
 @fig-ch4-brinley shows the relation between Hard and Easy RTs, @fig-ch4-caf the conditional accuracy functions and @fig-ch4-rtdist the RT distributions.
+
+```{=latex}
+\clearpage
+```
 
 ::: {#fig-ch4-brinley}
 
@@ -461,6 +541,10 @@ suppressWarnings(knitr::include_graphics(normalizePath(file.path(params$figures_
 Participant mean RT on Hard versus Easy trials. The line is the least-squares fit with 95% CI; the dashed line is identity.
 
 :::
+
+```{=latex}
+\clearpage
+```
 
 ::: {#fig-ch4-caf}
 
