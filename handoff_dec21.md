@@ -35,12 +35,12 @@ Chapter 2 and Appendix A figure LoF lines unchanged from pre-filter render.
 
 **Files:** `Chapter_1_General_Introduction.qmd`, `filters/table-float.lua`
 
-- Float div: `::: {#tbl-accounts tbl-pos="t" tbl-fontsize="footnotesize"}` immediately after the §1.3 paragraph that cites it (dash widths `|--------|-------|------------------|------|`).
+- Float div: `::: {#tbl-accounts tbl-pos="H" tbl-fontsize="footnotesize" tbl-capskip="0pt" tbl-floatsep="0pt"}` immediately after the §1.3 paragraph that cites it (dash widths `|--------|-------|------------------|------|`).
 - Caption text unchanged.
-- `tbl-fontsize="footnotesize"` applies `\footnotesize` and 2.5 pt `\tabcolsep` **after** `\caption`, so caption stays at normal table-caption size; body matches Chapter 4 / Appendix C dense tables (`\footnotesize`, not `\scriptsize`).
-- Body text: **12 pt** (UCR `ucr` class). Default dissertation longtables: **`\small`** (~10.95 pt). Table 1.1 body: **`\footnotesize`** (~10 pt).
+- `tbl-fontsize="footnotesize"` applies `\footnotesize` and 2.5 pt `\tabcolsep` **after** `\caption`. `tbl-capskip` sets local `\captionsetup{skip=...}` before the caption. `tbl-floatsep="0pt"` zeros `\textfloatsep`/`\intextsep`/`\ @fptop` and adds `\enlargethispage{14pt}` for this float only (needed so `[H]` fits below the paragraph on p. 7).
+- Body text: **12 pt**; default longtables **`\small`** (~10.95 pt); Table 1.1 body **`\footnotesize`** (~10 pt).
 
-**Layout (printed pages):** Citing paragraph and closing sentence (“Chapter 5 integrates…”) on **p. 7**; Table 1.1 float at **top of p. 8** (`[t]`). ~180 pt whitespace remains on p. 7 below the paragraph (table height at `\footnotesize` is within that space, but float placement does not use it without `[H]` / `Needspace`, which were not used per instruction). LoT lists Table 1.1 on p. 8. Screenshots: `ch1_page7_tbl11.png`, `ch1_page8_tbl11.png`.
+**Layout:** Citing paragraph, closing sentence, caption, and table body all on **printed p. 7**. Chapter 1 ends on p. 7; Chapter 2 begins **p. 8**. LoT lists Table 1.1 on **p. 7** (`handoff_lof_lot.txt` regenerated).
 
 ## Task 3 — Wickens (2008) / capacity account
 
@@ -65,7 +65,7 @@ First paragraph: “concurrent demands can disrupt their performance” (no youn
 |---|---|
 | `??` in rendered text | 0 |
 | Duplicate figure/table numbers (LoF/LoT) | 0 |
-| Chapter 1 | Printed pp. 1–8 (PDF pp. 21–28); Chapter 2 begins printed p. 9 |
-| Table 1.1 | Printed p. 8 (caption + body); cited from text on p. 7 |
+| Chapter 1 | Printed pp. 1–7 (PDF pp. 21–27); Chapter 2 begins printed p. 8 |
+| Table 1.1 | Printed p. 7 (caption + body, below citing paragraph) |
 
 `response_table_comments_1-23.md` updated with Status / Where changed.

@@ -24,7 +24,7 @@ The dissertation had three linked aims. The first aim, addressed in Chapter 2 an
 
 The task difficulty × physical effort interaction is tested in every chapter, but with the variables each design allows. In Chapter 2, it is whether the effect of physical effort on accuracy, response time, and the pupil response differed between easy and hard trials. In Chapter 3, it is whether the effect of physical effort on the probability of reporting a difference changed with the size of the stimulus difference, and in Chapter 4, whether the effect of physical effort on evidence quality differed between easy and hard trials. In each chapter, an interaction would favor the single-pool capacity or adaptive gain account, with the pupil separating the two, and its absence would favor the multiple-resource account. Because the chapters differ in sample, tasks, and setting, an interaction in some chapters but not others would indicate that competition between the demands depends on those conditions, without identifying which one. @tbl-accounts summarizes the accounts, their predictions, and the chapters that test them. Chapter 5 integrates the findings across the three studies by account.
 
-::: {#tbl-accounts tbl-pos="t" tbl-fontsize="footnotesize"}
+::: {#tbl-accounts tbl-pos="H" tbl-fontsize="footnotesize" tbl-capskip="0pt" tbl-floatsep="0pt"}
 
 | Question | Account | Prediction | Tested in |
 |--------|-------|------------------|------|

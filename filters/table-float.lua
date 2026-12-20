@@ -8,6 +8,11 @@
 -- Optional tbl-fontsize="footnotesize" (on the same div) sets the tabular
 -- body smaller after \\caption so the caption stays at the usual size.
 -- Only footnotesize is accepted (matches Chapter 4 / Appendix C dense tables).
+--
+-- Optional tbl-capskip="2pt" wraps caption + tabular in a group with
+-- \\captionsetup{skip=...} to shrink the caption-to-table gap for that float only.
+-- Optional tbl-floatsep="0pt" zeros float vertical skips and adds
+-- \\enlargethispage{14pt} immediately before the table (this float only).
 
 if not quarto.doc.is_format("latex") then
   return {}
@@ -33,7 +38,7 @@ local function group_end(s, i)
   return nil
 end
 
-local function as_float(tex, pos, tbl_fontsize)
+local function as_float(tex, pos, tbl_fontsize, tbl_capskip, tbl_floatsep)
   local b = tex:find("\\begin{longtable}[]", 1, true)
   if b == nil then
     return nil
@@ -62,19 +67,35 @@ local function as_float(tex, pos, tbl_fontsize)
   local head = body:sub(1, head_end - 1):gsub("^%s+", "")
   local rows = body:sub(foot + #"\\endlastfoot"):gsub("^%s+", "")
   local body_size = FONT_SIZES[tbl_fontsize] or "\\small\\setlength{\\tabcolsep}{4pt}"
+  local cap_setup = ""
+  local cap_end = ""
+  if tbl_capskip and tbl_capskip ~= "" then
+    cap_setup = "\\begingroup\\captionsetup{skip=" .. tbl_capskip .. "}"
+    cap_end = "\\endgroup"
+  end
+  local floatsep = ""
+  local enlarge = ""
+  if tbl_floatsep == "0pt" or tbl_floatsep == "0" then
+    floatsep = "\\makeatletter\\setlength{\\textfloatsep}{0pt}\\setlength{\\intextsep}{0pt}\\setlength{\\@fptop}{0pt}\\makeatother"
+    enlarge = "\\enlargethispage{14pt}"
+  end
   return table.concat({
+    enlarge,
     "\\begin{table}[" .. pos .. "]",
     "\\singlespacing",
+    floatsep,
+    cap_setup,
     caption,
     body_size,
     "\\begin{tabular}" .. spec,
     head .. rows .. "\\bottomrule\\noalign{}",
     "\\end{tabular}",
+    cap_end,
     "\\end{table}",
   }, "\n")
 end
 
-local function convert_table(tbl, pos, tbl_fontsize)
+local function convert_table(tbl, pos, tbl_fontsize, tbl_capskip, tbl_floatsep)
   local has_cite = false
   tbl:walk({ Cite = function() has_cite = true end })
   if has_cite then
@@ -82,7 +103,15 @@ local function convert_table(tbl, pos, tbl_fontsize)
   end
   tbl.attributes["tbl-pos"] = nil
   tbl.attributes["tbl-fontsize"] = nil
-  local float = as_float(pandoc.write(pandoc.Pandoc({ tbl }), "latex"), pos, tbl_fontsize)
+  tbl.attributes["tbl-capskip"] = nil
+  tbl.attributes["tbl-floatsep"] = nil
+  local float = as_float(
+    pandoc.write(pandoc.Pandoc({ tbl }), "latex"),
+    pos,
+    tbl_fontsize,
+    tbl_capskip,
+    tbl_floatsep
+  )
   if float == nil then
     return nil
   end
@@ -97,12 +126,16 @@ return {
         return nil
       end
       local fs = float.attributes["tbl-fontsize"]
+      local capskip = float.attributes["tbl-capskip"]
+      local floatsep = float.attributes["tbl-floatsep"]
       float.attributes["tbl-pos"] = nil
       float.attributes["tbl-fontsize"] = nil
+      float.attributes["tbl-capskip"] = nil
+      float.attributes["tbl-floatsep"] = nil
       if float.content == nil or float.content.t ~= "Table" then
         return nil
       end
-      local raw = convert_table(float.content, pos, fs)
+      local raw = convert_table(float.content, pos, fs, capskip, floatsep)
       if raw == nil then
         return nil
       end
@@ -113,7 +146,13 @@ return {
       if pos == nil then
         return nil
       end
-      return convert_table(tbl, pos, tbl.attributes["tbl-fontsize"])
+      return convert_table(
+        tbl,
+        pos,
+        tbl.attributes["tbl-fontsize"],
+        tbl.attributes["tbl-capskip"],
+        tbl.attributes["tbl-floatsep"]
+      )
     end,
   },
 }
