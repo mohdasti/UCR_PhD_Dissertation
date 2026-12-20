@@ -1,0 +1,245 @@
+# LoF starts PDF page 16; LoT starts PDF page 18; ends before PDF page 21
+----- PDF page 16
+List of Figures
+2.1
+Trial schematics for the CDT, ADT, and VDT . . . . . . . . . . . . .
+19
+2.2
+Accuracy and reaction time by task diﬀiculty and physical effort . . .
+25
+2.3
+Pupil response waveforms by task diﬀiculty and physical effort . . . .
+27
+2.4
+Total and Cognitive AUC by task diﬀiculty and physical effort . . . .
+28
+3.1
+Predicted effect of high physical effort on the psychometric function
+under each account . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+41
+3.2
+Trial sequence for the auditory and visual same–different tasks.
+. . .
+46
+3.3
+Proportion of “different” responses by offset and physical effort. . . .
+51
+3.4
+Effect of high physical effort at each offset. . . . . . . . . . . . . . . .
+53
+3.5
+Pupil dynamics by task and physical effort, for participants in the
+task-evoked sample. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+55
+3.6
+Association between trial-to-trial pupil size and the judgment. . . . .
+57
+4.1
+Predicted effects of high physical effort under the two decisive accounts,
+for illustration only. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+71
+4.2
+Task and model.
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+74
+4.3
+Posterior drift rate (top) and boundary separation (bottom) by task,
+stimulus type and physical effort in the primary model (M4). . . . . .
+82
+xvi
+
+----- PDF page 17
+4.4
+Observed accuracy by stimulus type and physical effort.
+. . . . . . .
+84
+4.5
+Effects of high versus low physical effort in the primary model (M4,
+filled) and four robustness variants (open). . . . . . . . . . . . . . . .
+84
+4.6
+Pupil size over the trial by task and physical effort, relative to the 0.5
+s before squeeze onset. . . . . . . . . . . . . . . . . . . . . . . . . . .
+88
+4.7
+Pupil measures and boundary separation.
+. . . . . . . . . . . . . . .
+89
+A.1
+Subjective confidence across conditions . . . . . . . . . . . . . . . . .
+117
+A.2
+Equivalence tests for non-significant terms . . . . . . . . . . . . . . .
+120
+A.3
+Measured grip force and Total AUC within High-effort trials . . . . .
+124
+C.1
+Participant and trial flow. . . . . . . . . . . . . . . . . . . . . . . . .
+140
+C.2
+Posterior predictive checks for M4.
+. . . . . . . . . . . . . . . . . . .
+152
+C.3
+Prior (bottom) and posterior (top) distributions of non-decision time
+in M4. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+154
+C.4
+Grip-period pupil size (1.00–4.35 s after squeeze onset) for each
+participant at low and high physical effort. . . . . . . . . . . . . . . .
+163
+C.5
+Observed accuracy by task, stimulus type and physical effort.
+. . . .
+168
+C.6
+Participant mean RT on Hard versus Easy trials.
+. . . . . . . . . . .
+175
+C.7
+Conditional accuracy functions: accuracy by RT bin, task, stimulus
+type and physical effort
+. . . . . . . . . . . . . . . . . . . . . . . . .
+176
+C.8
+Distributions of cue-locked and probe-locked RT in the primary sample 177
+xvii
+
+----- PDF page 18
+List of Tables
+1.1
+Theoretical accounts and the chapters that test them . . . . . . . . .
+8
+3.1
+Age, sex, education, and T-MoCA (telephone version of the Montreal
+Cognitive Assessment) score for the behavioral sample, by task, and
+for the participants in the task-evoked pupil sample.
+. . . . . . . . .
+44
+4.1
+Predictions of the capacity and policy accounts for each term of the
+diffusion model. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+70
+4.2
+Participant characteristics . . . . . . . . . . . . . . . . . . . . . . . .
+72
+4.3
+Effects of high versus low physical effort on decision parameters in the
+primary model (M4) . . . . . . . . . . . . . . . . . . . . . . . . . . .
+85
+4.4
+Pupil predictors of boundary separation
+. . . . . . . . . . . . . . . .
+90
+A.1
+LMM Results for Subjective Confidence
+. . . . . . . . . . . . . . . .
+116
+A.2
+Final Random-Effects Structure per Model . . . . . . . . . . . . . . .
+118
+A.3
+Fixed-Effect Estimates and Equivalence Testing Results . . . . . . . .
+119
+A.4
+Measured
+Physical
+Effort
+Predicting
+Pupil
+Response
+within
+High-Effort Trials . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+124
+A.5
+Pearson Correlations Between Behavioral Costs and Pupillary Arousal 125
+A.6
+Fixed-Effect Estimates for All Primary Models . . . . . . . . . . . . .
+127
+xviii
+
+----- PDF page 19
+B.1
+Participants and trials remaining at each step of the task-evoked pupil
+sample, by task. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+130
+B.2
+Fixed effects from the missingness model. . . . . . . . . . . . . . . . .
+131
+B.3
+Random-effects steps for each model. . . . . . . . . . . . . . . . . . .
+132
+B.4
+Fixed effects for every fitted model except the missingness model (M5),
+which is reported in Table B.2.
+. . . . . . . . . . . . . . . . . . . . .
+134
+B.5
+Checks that the December 21, 2025, recordings are on a 250 Hz axis.
+138
+C.1 Trials in the primary analysis by task, stimulus type and physical effort 141
+C.2
+Prior distributions (link scale) . . . . . . . . . . . . . . . . . . . . . .
+143
+C.3
+brms formulas for each model . . . . . . . . . . . . . . . . . . . . . .
+144
+C.4
+Convergence diagnostics for all reported models . . . . . . . . . . . .
+146
+C.5
+Model comparison (PSIS-LOO). . . . . . . . . . . . . . . . . . . . . .
+147
+C.6 Task diﬀiculty × physical effort terms in M2 . . . . . . . . . . . . . .
+148
+C.7
+Population-level estimates of the primary model (M4) . . . . . . . . .
+149
+C.8
+Posterior drift rate and boundary separation by task, stimulus type
+and physical effort (M4) . . . . . . . . . . . . . . . . . . . . . . . . .
+150
+C.9
+Observed and predicted proportion of “different” responses, with 95%
+predictive intervals (M4) . . . . . . . . . . . . . . . . . . . . . . . . .
+153
+C.10 Physical effort effects across model variants: primary model (M4),
+random slopes for physical effort (M4r), RT cutoffs of 0.15 s and 0.25
+s, and exclusion of participants with near-chance accuracy
+. . . . . .
+156
+C.11 Between-participant variability in the physical effort effects (M4r) . .
+158
+C.12 Task-specific physical effort effects (M4b) . . . . . . . . . . . . . . . .
+158
+xix
+
+----- PDF page 20
+C.13 Observed accuracy, high minus low physical effort, at each stimulus
+type. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+158
+C.14 Pupil-linked model estimates and physical effort effects in the pupil
+sample (P0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+160
+C.15 Pupil measures by task and physical effort. . . . . . . . . . . . . . . .
+162
+C.16 Sensitivity of the physical effort comparisons of pupil size to the
+number of trials per participant. . . . . . . . . . . . . . . . . . . . . .
+163
+C.17 Random-effects reduction for the accuracy and RT models . . . . . .
+165
+C.18 Binomial mixed model of accuracy (logit scale)
+. . . . . . . . . . . .
+166
+C.19 Linear mixed model of median RT (seconds) . . . . . . . . . . . . . .
+167
+C.20 Median RT, high minus low physical effort, at each stimulus type (ms) 168
+C.21 Baseline characteristics of the sample . . . . . . . . . . . . . . . . . .
+170
+C.22 Exploratory correlations between neuropsychological measures and
+behavioral and model-based outcomes, with false-discovery-rate-adjusted
+p values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+171
+xx
+

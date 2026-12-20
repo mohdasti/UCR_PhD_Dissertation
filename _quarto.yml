@@ -27,6 +27,17 @@ nocite: |
 # APA 7th edition (citation-style-language/styles, apa.csl)
 csl: apa.csl
 
+# Short titles in the List of Figures / List of Tables (before crossref), one
+# List of Tables entry per multi-page table, and non-breaking floats for
+# tables that set tbl-pos (after Quarto renders tables).
+filters:
+  - at: pre-quarto
+    path: filters/short-captions.lua
+  - at: post-render
+    path: filters/table-list-entries.lua
+  - at: post-render
+    path: filters/table-float.lua
+
 format:
   html:
     theme:

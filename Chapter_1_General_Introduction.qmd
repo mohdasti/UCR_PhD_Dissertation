@@ -2,7 +2,7 @@
 
 ## The problem
 
-Many everyday tasks combine a judgment with physical work. A driver gripping the steering wheel judges whether a gap in traffic is large enough, a person carrying groceries reads a price label, and a worker holding a tool listens for an alarm. Older adults meet such combinations often, and combining demands costs them more than it costs younger adults [@Lindenberger2000-aw; @Verhaeghen2003-ft]. Research on these costs in aging has mostly paired a cognitive task with walking [@Hausdorff2008-st; @Plummer-D-Amato2012-ss], even though many daily demands involve holding a steady force rather than moving. The few studies that held a force while manipulating task difficulty have examined working memory [@Azer2023-ft; @Park2021-rs], and studies of handgrip and cognition more often test performance after a period of exercise than during it [@Brown2015-zu; @Washio2021-kg]. Two questions therefore remain open. The first is whether physical effort and task difficulty compete for a common pool of processing resources. The second is whether, when physical effort changes a judgment, it degrades the perceptual evidence or changes how that evidence is used to reach a decision.
+Many everyday tasks combine a judgment with physical work. A driver gripping the steering wheel judges whether a gap in traffic is large enough, a person carrying groceries reads a price label, and a worker holding a tool listens for an alarm. Older adults meet such combinations often, and concurrent demands can disrupt their performance [@Lindenberger2000-aw; @Verhaeghen2003-ft]. Research on these costs in aging has mostly paired a cognitive task with walking [@Hausdorff2008-st; @Plummer-D-Amato2012-ss], even though many daily demands involve holding a steady force rather than moving. The few studies that held a force while manipulating task difficulty have examined working memory [@Azer2023-ft; @Park2021-rs], and studies of handgrip and cognition more often test performance after a period of exercise than during it [@Brown2015-zu; @Washio2021-kg]. Two questions therefore remain open. The first is whether physical effort and task difficulty compete for a common pool of processing resources. The second is whether, when physical effort changes a judgment, it degrades the perceptual evidence or changes how that evidence is used to reach a decision.
 
 ## Theoretical background
 
@@ -24,12 +24,16 @@ The dissertation had three linked aims. The first aim, addressed in Chapter 2 an
 
 The task difficulty × physical effort interaction is tested in every chapter, but with the variables each design allows. In Chapter 2, it is whether the effect of physical effort on accuracy, response time, and the pupil response differed between easy and hard trials. In Chapter 3, it is whether the effect of physical effort on the probability of reporting a difference changed with the size of the stimulus difference, and in Chapter 4, whether the effect of physical effort on evidence quality differed between easy and hard trials. In each chapter, an interaction would favor the single-pool capacity or adaptive gain account, with the pupil separating the two, and its absence would favor the multiple-resource account. Because the chapters differ in sample, tasks, and setting, an interaction in some chapters but not others would indicate that competition between the demands depends on those conditions, without identifying which one. @tbl-accounts summarizes the accounts, their predictions, and the chapters that test them. Chapter 5 integrates the findings across the three studies by account.
 
+::: {#tbl-accounts tbl-pos="t" tbl-fontsize="footnotesize"}
+
 | Question | Account | Prediction | Tested in |
-|---|---|---|---|
+|--------|-------|------------------|------|
 | Do the demands compete? | Single-pool capacity | The cost of physical effort grows with task difficulty | Chapters 2–4 |
 | | Adaptive gain | The cost of physical effort grows with task difficulty, and the pupil enlarges with both demands and tracks the cost | Chapters 2–4 |
 | | Multiple resources | The effects of physical effort and task difficulty add without interacting | Chapters 2–4 |
 | What changes in the judgment? | Sensitivity | Physical effort lowers sensitivity or evidence quality | Chapters 3–4 |
 | | Criterion | Physical effort changes how often a difference is reported at every stimulus difference, with sensitivity unchanged | Chapters 3–4 |
 
-: Theoretical accounts and the chapters that test them {#tbl-accounts}
+Theoretical accounts and the chapters that test them
+
+:::
