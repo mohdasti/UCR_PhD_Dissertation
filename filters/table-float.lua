@@ -9,10 +9,12 @@
 -- body smaller after \\caption so the caption stays at the usual size.
 -- Only footnotesize is accepted (matches Chapter 4 / Appendix C dense tables).
 --
--- Optional tbl-capskip="2pt" wraps caption + tabular in a group with
--- \\captionsetup{skip=...} to shrink the caption-to-table gap for that float only.
--- Optional tbl-floatsep="0pt" zeros float vertical skips and adds
--- \\enlargethispage{14pt} immediately before the table (this float only).
+-- Optional tbl-capskip="3pt" wraps caption + tabular in a group with
+-- \\captionsetup{skip=...} for that float only.
+-- Optional tbl-floatsep="0pt" zeros \\textfloatsep, \\intextsep, and \\@fptop
+-- inside the float (no page margin changes).
+-- Optional tbl-arraystretch="0.9" renews \\arraystretch and tightens booktabs
+-- \\aboverulesep / \\belowrulesep inside the float only.
 
 if not quarto.doc.is_format("latex") then
   return {}
@@ -38,7 +40,7 @@ local function group_end(s, i)
   return nil
 end
 
-local function as_float(tex, pos, tbl_fontsize, tbl_capskip, tbl_floatsep)
+local function as_float(tex, pos, tbl_fontsize, tbl_capskip, tbl_floatsep, tbl_arraystretch)
   local b = tex:find("\\begin{longtable}[]", 1, true)
   if b == nil then
     return nil
@@ -74,19 +76,22 @@ local function as_float(tex, pos, tbl_fontsize, tbl_capskip, tbl_floatsep)
     cap_end = "\\endgroup"
   end
   local floatsep = ""
-  local enlarge = ""
   if tbl_floatsep == "0pt" or tbl_floatsep == "0" then
     floatsep = "\\makeatletter\\setlength{\\textfloatsep}{0pt}\\setlength{\\intextsep}{0pt}\\setlength{\\@fptop}{0pt}\\makeatother"
-    enlarge = "\\enlargethispage{14pt}"
+  end
+  local row_tight = ""
+  if tbl_arraystretch and tbl_arraystretch ~= "" then
+    row_tight = "\\renewcommand{\\arraystretch}{" .. tbl_arraystretch .. "}"
+      .. "\\setlength{\\aboverulesep}{0.4pt}\\setlength{\\belowrulesep}{0.4pt}"
   end
   return table.concat({
-    enlarge,
     "\\begin{table}[" .. pos .. "]",
     "\\singlespacing",
     floatsep,
     cap_setup,
     caption,
     body_size,
+    row_tight,
     "\\begin{tabular}" .. spec,
     head .. rows .. "\\bottomrule\\noalign{}",
     "\\end{tabular}",
@@ -95,22 +100,33 @@ local function as_float(tex, pos, tbl_fontsize, tbl_capskip, tbl_floatsep)
   }, "\n")
 end
 
-local function convert_table(tbl, pos, tbl_fontsize, tbl_capskip, tbl_floatsep)
+local function strip_float_attrs(tbl)
+  local fs = tbl.attributes["tbl-fontsize"]
+  local capskip = tbl.attributes["tbl-capskip"]
+  local floatsep = tbl.attributes["tbl-floatsep"]
+  local arraystretch = tbl.attributes["tbl-arraystretch"]
+  tbl.attributes["tbl-pos"] = nil
+  tbl.attributes["tbl-fontsize"] = nil
+  tbl.attributes["tbl-capskip"] = nil
+  tbl.attributes["tbl-floatsep"] = nil
+  tbl.attributes["tbl-arraystretch"] = nil
+  return fs, capskip, floatsep, arraystretch
+end
+
+local function convert_table(tbl, pos)
   local has_cite = false
   tbl:walk({ Cite = function() has_cite = true end })
   if has_cite then
     return nil
   end
-  tbl.attributes["tbl-pos"] = nil
-  tbl.attributes["tbl-fontsize"] = nil
-  tbl.attributes["tbl-capskip"] = nil
-  tbl.attributes["tbl-floatsep"] = nil
+  local fs, capskip, floatsep, arraystretch = strip_float_attrs(tbl)
   local float = as_float(
     pandoc.write(pandoc.Pandoc({ tbl }), "latex"),
     pos,
-    tbl_fontsize,
-    tbl_capskip,
-    tbl_floatsep
+    fs,
+    capskip,
+    floatsep,
+    arraystretch
   )
   if float == nil then
     return nil
@@ -125,17 +141,18 @@ return {
       if pos == nil then
         return nil
       end
-      local fs = float.attributes["tbl-fontsize"]
-      local capskip = float.attributes["tbl-capskip"]
-      local floatsep = float.attributes["tbl-floatsep"]
       float.attributes["tbl-pos"] = nil
-      float.attributes["tbl-fontsize"] = nil
-      float.attributes["tbl-capskip"] = nil
-      float.attributes["tbl-floatsep"] = nil
       if float.content == nil or float.content.t ~= "Table" then
         return nil
       end
-      local raw = convert_table(float.content, pos, fs, capskip, floatsep)
+      -- copy layout attrs onto the table node for convert_table
+      for _, k in ipairs({ "tbl-fontsize", "tbl-capskip", "tbl-floatsep", "tbl-arraystretch" }) do
+        if float.attributes[k] then
+          float.content.attributes[k] = float.attributes[k]
+          float.attributes[k] = nil
+        end
+      end
+      local raw = convert_table(float.content, pos)
       if raw == nil then
         return nil
       end
@@ -146,13 +163,7 @@ return {
       if pos == nil then
         return nil
       end
-      return convert_table(
-        tbl,
-        pos,
-        tbl.attributes["tbl-fontsize"],
-        tbl.attributes["tbl-capskip"],
-        tbl.attributes["tbl-floatsep"]
-      )
+      return convert_table(tbl, pos)
     end,
   },
 }

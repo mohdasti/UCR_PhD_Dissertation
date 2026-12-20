@@ -35,12 +35,11 @@ Chapter 2 and Appendix A figure LoF lines unchanged from pre-filter render.
 
 **Files:** `Chapter_1_General_Introduction.qmd`, `filters/table-float.lua`
 
-- Float div: `::: {#tbl-accounts tbl-pos="H" tbl-fontsize="footnotesize" tbl-capskip="0pt" tbl-floatsep="0pt"}` immediately after the §1.3 paragraph that cites it (dash widths `|--------|-------|------------------|------|`).
-- Caption text unchanged.
-- `tbl-fontsize="footnotesize"` applies `\footnotesize` and 2.5 pt `\tabcolsep` **after** `\caption`. `tbl-capskip` sets local `\captionsetup{skip=...}` before the caption. `tbl-floatsep="0pt"` zeros `\textfloatsep`/`\intextsep`/`\ @fptop` and adds `\enlargethispage{14pt}` for this float only (needed so `[H]` fits below the paragraph on p. 7).
-- Body text: **12 pt**; default longtables **`\small`** (~10.95 pt); Table 1.1 body **`\footnotesize`** (~10 pt).
+- Float div: `::: {#tbl-accounts tbl-pos="H" tbl-fontsize="footnotesize" tbl-capskip="3pt" tbl-floatsep="0pt" tbl-arraystretch="0.9"}` immediately after the §1.3 paragraph that cites it (dash widths `|--------|-------|------------------|------|`).
+- Caption text unchanged. No `\enlargethispage` (1 in bottom margin preserved).
+- `tbl-fontsize="footnotesize"` after `\caption`; `tbl-capskip` → `\captionsetup{skip=3pt}`; `tbl-floatsep="0pt"` zeros float skips only; `tbl-arraystretch="0.9"` with tighter booktabs rule sep inside this float only.
 
-**Layout:** Citing paragraph, closing sentence, caption, and table body all on **printed p. 7**. Chapter 1 ends on p. 7; Chapter 2 begins **p. 8**. LoT lists Table 1.1 on **p. 7** (`handoff_lof_lot.txt` regenerated).
+**Layout:** Citing paragraph, closing sentence, caption, and table on **printed p. 7**; table bottom rule y ≈ **656 pt**, median body bottom on pp. 2–6 ≈ **655 pt** (within text block). Chapter 1 ends p. 7; Chapter 2 begins **p. 8**. LoT **1.1 → p. 7**.
 
 ## Task 3 — Wickens (2008) / capacity account
 
